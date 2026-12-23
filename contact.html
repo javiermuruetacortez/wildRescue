@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="hero">
+      <img src="images/hero2 (2).png" alt="hero image" />
+    </div>
+    <div class="navbar">
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="partnership.html">Partnership</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+    <section class="contact-section">
+      <h2>Contact &amp; Volunteer</h2>
+      <p class="contact-intro">
+        Have a question about an injured animal, community partnership, or
+        joining our volunteer team? Reach out below or review our volunteer
+        opportunities.
+      </p>
+
+      <div class="contact-grid">
+        <!-- Left Column: Volunteering & Location Info -->
+        <aside class="volunteer-info">
+          <div class="info-card">
+            <h3>Volunteer With Us</h3>
+            <p>
+              Volunteers are the heart of Wild Rescue. Whether you can help a
+              few hours a week or assist with special projects, we have roles
+              for dedicated animal lovers:
+            </p>
+            <ul class="volunteer-list">
+              <li>
+                <strong>Animal Care &amp; Feeding:</strong> Preparing diets,
+                cleaning enclosures, and monitoring recovering wildlife.
+              </li>
+              <li>
+                <strong>Rescue Transport:</strong> Safely transporting injured
+                or orphaned animals from local areas to our Ocala facility.
+              </li>
+              <li>
+                <strong>Grounds &amp; Maintenance:</strong> Helping repair
+                habitats, fencing, and pastures.
+              </li>
+              <li>
+                <strong>Community Outreach:</strong> Assisting at local events
+                and supply drives.
+              </li>
+            </ul>
+            <p class="volunteer-note">
+              <strong>Requirements:</strong> Volunteers must be 18 or older (or
+              16+ with a parent/guardian) and attend a brief orientation.
+            </p>
+          </div>
+
+          <div class="info-card facility-card">
+            <h3>Facility Details</h3>
+            <p><strong>Location:</strong> Ocala, Florida</p>
+            <p>
+              <strong>Email:</strong>
+              <a href="mailto:contact@wildrescue.net">contact@wildrescue.net</a>
+            </p>
+            <p>
+              <strong>Hours:</strong> Daily, 8:00 AM – 6:00 PM (Emergency
+              intakes by phone/message)
+            </p>
+          </div>
+        </aside>
+
+        <!-- Right Column: Contact Form -->
+        <div class="form-card">
+          <h3>Send Us a Message</h3>
+          <form action="#" method="post" class="contact-form">
+            <div class="form-group">
+              <label for="full-name">Full Name *</label>
+              <input
+                type="text"
+                id="full-name"
+                name="full-name"
+                placeholder="Jane Doe"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="jane@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="(352) 555-0199"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="topic">How Can We Help? *</label>
+              <select id="topic" name="topic" required>
+                <option value="" disabled selected>Select an option...</option>
+                <option value="volunteer">Volunteer Application / Info</option>
+                <option value="injured-wildlife">
+                  Report Injured or Orphaned Wildlife
+                </option>
+                <option value="partnership">
+                  Sponsorship &amp; Partnership
+                </option>
+                <option value="general">General Question</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Tell us about your availability, volunteer interests, or question..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Volunteer & Events Calendar -->
+    <section class="calendar-section">
+      <h2>Volunteer &amp; Event Calendar</h2>
+      <p class="calendar-intro">
+        Check upcoming volunteer orientations, community supply drives, and
+        sanctuary events at our Ocala facility.
+      </p>
+
+      <div class="calendar-card">
+        <div class="calendar-header">
+          <h3>January 2027</h3>
+          <span class="calendar-location">Ocala, FL Facility</span>
+        </div>
+
+        <div class="calendar-grid">
+          <!-- Days of the Week -->
+          <div class="cal-day-name">Sun</div>
+          <div class="cal-day-name">Mon</div>
+          <div class="cal-day-name">Tue</div>
+          <div class="cal-day-name">Wed</div>
+          <div class="cal-day-name">Thu</div>
+          <div class="cal-day-name">Fri</div>
+          <div class="cal-day-name">Sat</div>
+
+          <!-- Empty cells before Friday, Jan 1 -->
+          <div class="cal-cell empty"></div>
+          <div class="cal-cell empty"></div>
+          <div class="cal-cell empty"></div>
+          <div class="cal-cell empty"></div>
+          <div class="cal-cell empty"></div>
+
+          <!-- Days 1–31 -->
+          <div class="cal-cell">1</div>
+          <div class="cal-cell">2</div>
+          <div class="cal-cell">3</div>
+          <div class="cal-cell">4</div>
+          <div class="cal-cell">5</div>
+          <div class="cal-cell">6</div>
+          <div class="cal-cell">7</div>
+          <div class="cal-cell">8</div>
+          <div class="cal-cell event orientation">
+            <span class="date-num">9</span>
+            <span class="event-tag">Volunteer Orientation</span>
+          </div>
+          <div class="cal-cell">10</div>
+          <div class="cal-cell">11</div>
+          <div class="cal-cell">12</div>
+          <div class="cal-cell">13</div>
+          <div class="cal-cell">14</div>
+          <div class="cal-cell">15</div>
+          <div class="cal-cell event drive">
+            <span class="date-num">16</span>
+            <span class="event-tag">Supply Drive</span>
+          </div>
+          <div class="cal-cell">17</div>
+          <div class="cal-cell">18</div>
+          <div class="cal-cell">19</div>
+          <div class="cal-cell">20</div>
+          <div class="cal-cell">21</div>
+          <div class="cal-cell">22</div>
+          <div class="cal-cell event orientation">
+            <span class="date-num">23</span>
+            <span class="event-tag">Volunteer Orientation</span>
+          </div>
+          <div class="cal-cell">24</div>
+          <div class="cal-cell">25</div>
+          <div class="cal-cell">26</div>
+          <div class="cal-cell">27</div>
+          <div class="cal-cell">28</div>
+          <div class="cal-cell">29</div>
+          <div class="cal-cell event workday">
+            <span class="date-num">30</span>
+            <span class="event-tag">Pasture Workday</span>
+          </div>
+          <div class="cal-cell">31</div>
+        </div>
+
+        <!-- Legend -->
+        <div class="calendar-legend">
+          <span class="legend-item"
+            ><i class="dot-key orientation"></i> Volunteer Orientation (10:00
+            AM)</span
+          >
+          <span class="legend-item"
+            ><i class="dot-key drive"></i> Community Supply Drive</span
+          >
+          <span class="legend-item"
+            ><i class="dot-key workday"></i> Habitat &amp; Pasture Workday</span
+          >
+        </div>
+      </div>
+    </section>
+    <footer>
+      <p>&copy; Copyright 2026. All Rights Reserved.</p>
+      <p>
+        <a href="mailto:contact@wildrescue.net"
+          >mailto:contact@wildrescue.net</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

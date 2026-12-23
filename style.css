@@ -1,0 +1,1540 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: sans-serif;
+  margin: 0;
+  background-color: #fdfbf9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%238b4513' fill-opacity='0.06'%3E%3C!-- Paw print --%3E%3Cg transform='translate(40, 45) rotate(25)'%3E%3Cellipse cx='0' cy='6' rx='9' ry='7'/%3E%3Ccircle cx='-10' cy='-5' r='3.5'/%3E%3Ccircle cx='-3.5' cy='-9' r='3.5'/%3E%3Ccircle cx='3.5' cy='-9' r='3.5'/%3E%3Ccircle cx='10' cy='-5' r='3.5'/%3E%3C/g%3E%3C!-- Bird track --%3E%3Cg transform='translate(130, 60) rotate(-30)' stroke='%238b4513' stroke-width='3' stroke-linecap='round' fill='none'%3E%3Cline x1='0' y1='10' x2='0' y2='-10'/%3E%3Cline x1='0' y1='4' x2='-9' y2='-7'/%3E%3Cline x1='0' y1='4' x2='9' y2='-7'/%3E%3Cline x1='0' y1='4' x2='0' y2='14'/%3E%3C/g%3E%3C!-- Deer hoof track --%3E%3Cg transform='translate(75, 135) rotate(15)'%3E%3Cpath d='M-6,-10 C-9,-2 -8,8 -2,10 L-2,-10 Z'/%3E%3Cpath d='M6,-10 C9,-2 8,8 2,10 L2,-10 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Hero image */
+.hero {
+  width: 100%;
+  aspect-ratio: 2000 / 950;
+  max-height: 85vh;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* NavBar */
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 32px;
+  background-color: brown;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  position: relative;
+  color: #e2e8f0;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding-bottom: 4px;
+  transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #ffffff;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ffffff;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Main */
+main {
+  max-width: 850px;
+  margin: 48px auto;
+  padding: 0 24px;
+  color: #1e293b;
+  line-height: 1.7;
+}
+
+/*  HOME PAGE ------------------------------------------------- */
+
+/* Welcome section */
+.welcome {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 40px 50px;
+  background-color: #faf6f2; /* Soft warm cream tint */
+  border-left: 5px solid brown; /* Matches your brown theme */
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.welcome h2 {
+  color: brown;
+  font-size: 1.8rem;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.welcome p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: black;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Removes extra bottom space after the final paragraph */
+.welcome p:last-child {
+  margin-bottom: 0;
+}
+
+/* Latest Rescue */
+.latest {
+  background-color: #fdf8f5;
+  border: 1px solid #e7d8ce;
+  border-left: 6px solid brown;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden; /* Keeps sliding title and description inside the card */
+}
+
+.latest h2 {
+  color: brown;
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+}
+
+.latest img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.latest p {
+  font-size: 1.05rem;
+  margin-bottom: 0;
+  font-style: italic;
+  text-align: center;
+  color: brown;
+}
+
+/* Latest rescue carousel */
+.carousel-wrapper {
+  position: relative;
+  margin-bottom: 18px;
+  overflow: hidden; /* Clips the sliding photo cleanly inside the rounded corners */
+  border-radius: 8px;
+}
+
+.carousel-wrapper img {
+  margin-bottom: 0;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2; /* Keeps arrow buttons above the sliding photo */
+  background-color: #ffffff;
+  color: brown;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.carousel-btn:hover {
+  background-color: brown;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-btn.prev {
+  left: 14px;
+}
+
+.carousel-btn.next {
+  right: 14px;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: #d6c3b6;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dot.active {
+  background-color: brown;
+  transform: scale(1.2);
+}
+
+/* Directional Slide Animation */
+#rescue-title,
+#rescue-img,
+#rescue-desc {
+  transition:
+    transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.25s ease;
+}
+
+.slide-out-left {
+  transform: translateX(-60px);
+  opacity: 0;
+}
+
+.slide-out-right {
+  transform: translateX(60px);
+  opacity: 0;
+}
+
+.prepare-from-right {
+  transition: none !important;
+  transform: translateX(60px);
+  opacity: 0;
+}
+
+.prepare-from-left {
+  transition: none !important;
+  transform: translateX(-60px);
+  opacity: 0;
+}
+
+/* Cards Section & Title */
+.card-section {
+  width: 90%;
+  max-width: 1200px;
+  margin: 100px auto 60px auto; /* 95px top space separates it from .latest */
+}
+
+.card-title {
+  text-align: center;
+  width: 100%;
+  color: brown;
+  font-size: 2rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 80px; /* Pushes the title down from Latest Rescue */
+  margin-bottom: 80px; /* Keeps space between the title and the 3 cards */
+}
+
+/* Card Rows */
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.card-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 1.25rem auto;
+  background-color: #f4ece6;
+  color: brown;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.card h3 {
+  color: brown;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0 0 12px 0;
+}
+
+.card h3 strong {
+  font-weight: 800;
+}
+
+.card p {
+  max-width: 300px; /* Stops text lines from stretching too wide */
+  line-height: 1.5;
+  margin: 0 0 30px 0;
+}
+
+.card-btn {
+  margin-top: auto;
+  padding: 12px 32px;
+  border: 2px solid brown;
+  border-radius: 50px;
+  color: brown;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.card-btn:hover {
+  background-color: brown;
+  color: #e2e8f0;
+}
+
+/* Collage Banner */
+.collage-banner {
+  position: relative;
+  width: 100%;
+  height: 36vw; /* Scales smoothly with screen width */
+  min-height: 400px; /* Prevents it from getting too short on smaller laptops */
+  max-height: 650px; /* Prevents it from getting overly tall on ultra-wide monitors */
+  overflow: hidden;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  width: 100%;
+  height: 100%;
+  gap: 0;
+}
+
+.photo-grid img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 20%; /* Keeps animal heads/faces framed cleanly */
+  display: block;
+}
+
+.collage-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(110, 32, 24, 0.45);
+  z-index: 1;
+}
+
+.banner-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 90%;
+  max-width: 800px;
+}
+
+.banner-headline {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.banner-subtext {
+  color: #fdf8f5;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* Connects the CTA banner flush to the footer */
+.collage-banner + footer {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .collage-banner {
+    height: 450px;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+}
+
+/* ABOUT US PAGE --------------------------------------------------------------*/
+.info {
+  max-width: 850px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  color: black;
+  line-height: 1.7;
+}
+
+.info h2 {
+  font-size: 2.2rem;
+  color: brown;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info p {
+  font-size: 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.info a {
+  color: brown;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.info a:hover {
+  color: #4a2c16;
+}
+
+/* Tortoise Feature Image */
+.about-feature {
+  margin: 2.5rem 0;
+  text-align: center;
+}
+
+.about-feature img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(59, 38, 24, 0.15);
+  display: block;
+}
+
+.about-feature figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: brown;
+}
+
+/* Animals List Card */
+.animals-box {
+  background-color: #f7f1eb;
+  border-left: 5px solid brown;
+  padding: 1.75rem 2rem;
+  border-radius: 8px;
+  margin-top: 2.5rem;
+}
+
+.animals-box h3 {
+  color: brown;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.animal-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem 2rem;
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 600px) {
+  .animal-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mission & Values Section */
+.mission-values {
+  margin: 3rem 0;
+  text-align: center;
+}
+
+.mission-values h3 {
+  font-size: 1.75rem;
+  color: brown;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.mission-lead {
+  max-width: 650px;
+  margin: 0 auto 2rem;
+  color: brown;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.value-card {
+  background-color: #fdfaf7;
+  border: 1px solid #e3d3c3;
+  border-top: 4px solid brown;
+  border-radius: 10px;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 4px 12px rgba(59, 38, 24, 0.06);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 10px 24px rgba(59, 38, 24, 0.14);
+}
+
+.value-card h4 {
+  color: brown;
+  font-size: 1.2rem;
+  margin-bottom: 0.65rem;
+}
+
+.value-card p {
+  font-size: 0.98rem;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* Full-Width Call-to-Action Banner */
+.about-cta {
+  background: linear-gradient(135deg, brown 0%, #631919 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 4rem 1.5rem;
+  margin-top: 3rem;
+}
+
+.cta-content {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.about-cta h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.about-cta p {
+  font-size: 1.1rem;
+  color: #f3e8de;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1rem;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.cta-btn.primary {
+  background-color: #f7f1eb;
+  color: #3b2618;
+  border: 2px solid #f7f1eb;
+}
+
+.cta-btn.primary:hover {
+  background-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.cta-btn.secondary {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #f7f1eb;
+}
+
+.cta-btn.secondary:hover {
+  background-color: rgba(247, 241, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Responsive Stacking */
+@media (max-width: 768px) {
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-cta h2 {
+    font-size: 1.65rem;
+  }
+}
+
+/* Connects the CTA banner flush to the footer */
+.about-cta + footer {
+  margin-top: 0;
+}
+/* PARTNERSHIP PAGE --------------------------------------------------------------*/
+.partnership-intro {
+  max-width: 850px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  color: #1e293b;
+  line-height: 1.7;
+}
+
+.partnership-intro h2 {
+  font-size: 2.2rem;
+  color: brown;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.partnership-intro > p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+/* Ways to Partner Grid */
+.partner-ways {
+  margin: 3rem 0;
+  text-align: center;
+}
+
+.partner-ways h3 {
+  font-size: 1.75rem;
+  color: brown;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.75rem;
+}
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.partner-card {
+  background-color: #fdfaf7;
+  border: 1px solid #e3d3c3;
+  border-top: 4px solid brown;
+  border-radius: 10px;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 4px 12px rgba(59, 38, 24, 0.06);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 10px 24px rgba(59, 38, 24, 0.14);
+}
+
+.partner-card h4 {
+  color: brown;
+  font-size: 1.2rem;
+  margin-bottom: 0.65rem;
+}
+
+.partner-card p {
+  font-size: 0.98rem;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* Sponsorship Impact Box */
+.impact-box {
+  background-color: #f7f1eb;
+  border-left: 5px solid brown;
+  padding: 1.75rem 2rem;
+  border-radius: 8px;
+  margin-top: 2.5rem;
+}
+
+.impact-box h3 {
+  color: brown;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.impact-list {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  font-size: 1.05rem;
+}
+
+.impact-list li {
+  margin-bottom: 0.75rem;
+}
+
+.impact-list li:last-child {
+  margin-bottom: 0;
+}
+
+.impact-list strong {
+  color: brown;
+}
+
+/* Partnership Call-to-Action Banner */
+.partner-cta {
+  background: linear-gradient(135deg, brown 0%, #631919 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 4rem 1.5rem;
+  margin-top: 3rem;
+}
+
+.partner-cta h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.partner-cta p {
+  font-size: 1.1rem;
+  color: #f3e8de;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.partner-cta + footer {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .partner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-cta h2 {
+    font-size: 1.65rem;
+  }
+}
+
+/* GALLERY PAGE --------------------------------------------------------------*/
+.gallery {
+  max-width: 1100px; /* Slightly wider than 850px so 3 Pinterest columns have room */
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+
+.gallery h2 {
+  font-size: 2.2rem;
+  color: brown;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.gallery-intro {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* 3-Column Pinterest Masonry */
+.masonry-grid {
+  column-count: 3;
+  column-gap: 1.25rem;
+}
+
+.pin-item {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(59, 38, 24, 0.1);
+}
+
+.pin-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+/* Gentle zoom when hovering */
+.pin-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Hover-Only Caption Overlay */
+.pin-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(59, 24, 16, 0.85) 0%,
+    rgba(59, 24, 16, 0.25) 55%,
+    transparent 100%
+  );
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pin-item:hover .pin-overlay {
+  opacity: 1;
+}
+
+.pin-overlay h4 {
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.pin-overlay p {
+  font-size: 0.92rem;
+  color: #f3e8de;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Responsive Columns */
+@media (max-width: 850px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 550px) {
+  .masonry-grid {
+    column-count: 1;
+  }
+}
+/* FAQs PAGE --------------------------------------------------------------*/
+.faqs {
+  margin: 3rem auto;
+}
+
+.faqs h2 {
+  font-size: 2.2rem;
+  color: brown;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.faqs-intro {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq-item {
+  background-color: #fdfaf7;
+  border: 1px solid #e3d3c3;
+  border-left: 5px solid brown;
+  border-radius: 10px;
+  padding: 1.15rem 1.5rem;
+  box-shadow: 0 3px 10px rgba(59, 38, 24, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.faq-item:hover {
+  box-shadow: 0 6px 16px rgba(59, 38, 24, 0.1);
+}
+
+.faq-item summary {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: brown;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Hides the default browser triangle marker */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Custom + / − toggle icon */
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: brown;
+  line-height: 1;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e7d8ce;
+  font-size: 1.02rem;
+  color: #333;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.faq-item a {
+  color: brown;
+  font-weight: bold;
+  text-decoration: underline;
+}
+/* CONTACT PAGE --------------------------------------------------------------*/
+
+.contact-section {
+  max-width: 1050px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  color: #1e293b;
+  line-height: 1.7;
+}
+
+.contact-section h2 {
+  font-size: 2.2rem;
+  color: brown;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.contact-intro {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2.5rem;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Left Column: Volunteer & Facility Cards */
+.volunteer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-card {
+  background-color: #f7f1eb;
+  border-left: 5px solid brown;
+  border-radius: 10px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 12px rgba(59, 38, 24, 0.06);
+}
+
+.info-card h3 {
+  color: brown;
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.info-card p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.info-card p:last-child {
+  margin-bottom: 0;
+}
+
+.volunteer-list {
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+  font-size: 0.98rem;
+}
+
+.volunteer-list li {
+  margin-bottom: 0.65rem;
+}
+
+.volunteer-list strong,
+.facility-card strong {
+  color: brown;
+}
+
+.volunteer-note {
+  background-color: #fdfaf7;
+  border: 1px solid #e3d3c3;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.facility-card a {
+  color: brown;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* Right Column: Form Card */
+.form-card {
+  background-color: #fdfaf7;
+  border: 1px solid #e3d3c3;
+  border-top: 5px solid brown;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(59, 38, 24, 0.08);
+}
+
+.form-card h3 {
+  color: brown;
+  font-size: 1.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #3b2618;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid #d6c3b6;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #ffffff;
+  color: #1e293b;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: brown;
+  box-shadow: 0 0 0 3px rgba(165, 42, 42, 0.15);
+}
+
+.submit-btn {
+  margin-top: 0.5rem;
+  padding: 0.9rem 2rem;
+  background-color: brown;
+  color: #ffffff;
+  border: 2px solid brown;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #7c1f1f;
+  border-color: #7c1f1f;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 850px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Volunteer & Events Calendar */
+.calendar-section {
+  max-width: 1050px;
+  margin: 3.5rem auto;
+  padding: 0 1.5rem;
+}
+
+.calendar-section h2 {
+  font-size: 2rem;
+  color: brown;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+}
+
+.calendar-intro {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 2rem;
+  font-size: 1.05rem;
+  color: #333;
+}
+
+.calendar-card {
+  background-color: #fdfaf7;
+  border: 1px solid #e3d3c3;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(59, 38, 24, 0.08);
+}
+
+.calendar-header {
+  background-color: brown;
+  color: #ffffff;
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calendar-header h3 {
+  font-size: 1.4rem;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.calendar-location {
+  font-size: 0.95rem;
+  color: #f3e8de;
+  font-weight: 600;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cal-day-name {
+  background-color: #f7f1eb;
+  color: brown;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px solid #e3d3c3;
+  font-size: 0.95rem;
+}
+
+.cal-cell {
+  min-height: 92px;
+  padding: 0.6rem;
+  border-right: 1px solid #eadcd0;
+  border-bottom: 1px solid #eadcd0;
+  background-color: #ffffff;
+  font-weight: 600;
+  color: #3b2618;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cal-cell:nth-child(7n) {
+  border-right: none;
+}
+
+.cal-cell.empty {
+  background-color: #faf6f2;
+}
+
+/* Highlighted Event Days */
+.cal-cell.event {
+  background-color: #fdf6f0;
+}
+
+.event-tag {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.45rem;
+  border-radius: 6px;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.cal-cell.orientation .event-tag,
+.dot-key.orientation {
+  background-color: brown;
+}
+
+.cal-cell.drive .event-tag,
+.dot-key.drive {
+  background-color: #2e7d32;
+}
+
+.cal-cell.workday .event-tag,
+.dot-key.workday {
+  background-color: #b45309;
+}
+
+/* Legend */
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.15rem 1.5rem;
+  background-color: #f7f1eb;
+  border-top: 1px solid #e3d3c3;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #3b2618;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot-key {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+@media (max-width: 700px) {
+  .cal-cell {
+    min-height: 68px;
+    padding: 0.4rem;
+    font-size: 0.85rem;
+  }
+
+  .event-tag {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.3rem;
+  }
+}
+
+/* Footer */
+footer {
+  background-color: brown;
+  color: #e2e8f0;
+  text-align: center;
+  padding: 28px 20px;
+  margin-top: 60px;
+  font-size: 0.95rem;
+}
+
+footer p {
+  margin-bottom: 8px;
+}
+
+footer p:last-child {
+  margin-bottom: 0;
+}
+
+footer a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Media Query */
+
+/* 1. Tablets & Small Laptops (900px and below) */
+@media (max-width: 900px) {
+  /* Navbar: wraps links onto two clean rows instead of overflowing sideways */
+  .navbar {
+    padding: 18px 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 24px;
+  }
+
+  .nav-links a {
+    font-size: 1.05rem;
+  }
+
+  /* Gallery: drops from 3 Pinterest columns to 2 */
+  .masonry-grid {
+    column-count: 2;
+  }
+
+  /* Contact Page: stacks Volunteer Info above Contact Form */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 2. Large Phones & Small Tablets (768px and below) */
+@media (max-width: 768px) {
+  /* Hero Banner: keeps tall enough framing on narrower screens */
+  .hero {
+    aspect-ratio: auto;
+    height: 45vh;
+    min-height: 260px;
+  }
+
+  /* Global Section Headings */
+  main,
+  .info,
+  .partners,
+  .gallery,
+  .faqs,
+  .contact-section,
+  .calendar-section {
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+  }
+
+  .info h2,
+  .partners h2,
+  .gallery h2,
+  .faqs h2,
+  .contact-section h2,
+  .calendar-section h2 {
+    font-size: 1.8rem;
+  }
+
+  /* Home Page: Welcome, Cards & Collage Banner */
+  .welcome {
+    padding: 28px 24px;
+    margin: 30px auto;
+  }
+
+  .card-title {
+    margin-top: 50px;
+    margin-bottom: 40px;
+    font-size: 1.65rem;
+  }
+
+  .card-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .collage-banner {
+    height: 450px;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+
+  .banner-headline {
+    font-size: 1.85rem;
+  }
+
+  .banner-subtext {
+    font-size: 1.05rem;
+  }
+
+  /* About Us & Partnership: 3-column card grids stack to 1 column */
+  .values-grid,
+  .sponsor-levels {
+    grid-template-columns: 1fr;
+  }
+
+  .about-cta,
+  .partner-cta {
+    padding: 3rem 1.25rem;
+  }
+
+  .about-cta h2,
+  .partner-cta h2 {
+    font-size: 1.6rem;
+  }
+
+  /* Contact Calendar: compacts cells for phone screens */
+  .calendar-header {
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: center;
+  }
+
+  .cal-day-name {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.15rem;
+  }
+
+  .cal-cell {
+    min-height: 68px;
+    padding: 0.35rem;
+    font-size: 0.82rem;
+  }
+
+  .event-tag {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.25rem;
+  }
+
+  .calendar-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+}
+
+/* 3. Small Phones (550px and below) */
+@media (max-width: 550px) {
+  .nav-links {
+    gap: 10px 16px;
+  }
+
+  .nav-links a {
+    font-size: 0.95rem;
+  }
+
+  /* About Us Animal List & Gallery: single column */
+  .animal-list,
+  .masonry-grid {
+    column-count: 1;
+    grid-template-columns: 1fr;
+  }
+
+  /* Full-width stacked CTA buttons on tiny screens */
+  .cta-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-btn {
+    text-align: center;
+  }
+
+  /* Forms & Cards: tighter inner padding */
+  .form-card,
+  .info-card,
+  .animals-box {
+    padding: 1.35rem;
+  }
+
+  .faq-item {
+    padding: 1rem 1.15rem;
+  }
+
+  .faq-item summary {
+    font-size: 1rem;
+  }
+
+  /* Calendar: hides long event text on tiny phones, keeps colored dot/highlight */
+  .cal-cell {
+    min-height: 52px;
+  }
+
+  .event-tag {
+    font-size: 0;
+    height: 8px;
+    width: 8px;
+    padding: 0;
+    border-radius: 50%;
+    margin: 0 auto;
+  }
+}

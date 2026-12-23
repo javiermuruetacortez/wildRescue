@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <!--Hero Image----------------------------------------------------->
+    <div class="hero">
+      <img src="images/hero2 (2).png" alt="hero image" />
+    </div>
+    <!--NavBar----------------------------------------------------->
+    <div class="navbar">
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="partnership.html">Partnership</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <main>
+      <!--Welcom Post----------------------------------------------------->
+      <div class="welcome">
+        <h2>Welcome to Wild Rescue</h2>
+        <p>
+            Our mission is to rescue, rehabilitate, and
+          release wildlife back into their natural enviorment. We are a
+          nonprofit organization dedicated to helping injured wildlife.
+        </p>
+        <p>
+            Our staff provides around-the-clock care for wildlife in need. We also
+          provide long-term care for wildlife that cannot be released back into
+          their natural enviorment.
+        </p>
+        <p>
+            Will you partner with us? we need caring volunteers to help care for
+          our animals. You can also donate, become a member, or become a
+          sponsor. Contact us today.
+        </p>
+      </div>
+      <!--Baby Raccoons----------------------------------------------------->
+      <div class="latest">
+        <h2 id="rescue-title">Our Latest Rescue: Baby Raccoons!</h2>
+        <div class="carousel-wrapper">
+          <button class="carousel-btn prev" aria-label="Previous rescue">
+            &#10094;
+          </button>
+          <img
+            id="rescue-img"
+            src="images/carousel/babyraccoons.jpg"
+            alt="baby raccoons"
+            width="800"
+            height="533"
+          />
+          <button class="carousel-btn next" aria-label="Next rescue">
+            &#10095;
+          </button>
+        </div>
+
+        <p id="rescue-desc">
+          Meet our latest rescues, Fizz and Bandit! These two little guys were
+          found near an abandoned home.
+        </p>
+
+        <div class="carousel-dots" id="rescue-dots"></div>
+      </div>
+
+      <!--Info Cards----------------------------------------------------->
+      <section class="card-section">
+        <h2 class="card-title">Be Part Of The Solution</h2>
+
+        <div class="card-row">
+          <!--Card 1----------------------------------------------------->
+          <article class="card">
+            <div class="card-icon">
+              <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+            </div>
+            <h3><strong>VOLUNTEER</strong><br />WITH OUR TEAM</h3>
+            <p>
+              Help care for injured wildlife and support daily rehabilitation
+              tasks.
+            </p>
+            <a href="contact.html" class="card-btn">Learn More</a>
+          </article>
+
+          <!--Card 2----------------------------------------------------->
+          <article class="card">
+            <div class="card-icon">
+              <i class="fa-solid fa-piggy-bank" aria-hidden="true"></i>
+            </div>
+            <h3><strong>DONATE</strong><br />TO WILD RESCUE</h3>
+            <p>Provide food, medicine, and shelter for wildlife in recovery.</p>
+            <a href="partnership.html" class="card-btn">Learn More</a>
+          </article>
+
+          <!--Card 3----------------------------------------------------->
+          <article class="card">
+            <div class="card-icon">
+            <aria-hidden= class="fa-solid fa-dove" aria-hidden="true"></i>
+            </div>
+            <h3><strong>BECOME A</strong><br />WILDLIFE SPONSOR</h3>
+            <p>
+              Sponsor an animal that requires long-term care at our sanctuary.
+            </p>
+            <a href="contact.html" class="card-btn">Learn More</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!--Photo Grid With logo----------------------------------------------------->
+    <div class="collage-banner">
+      <div class="photo-grid">
+        <img src="images/animals/bird.jpg" alt="Rescued animal 1" />
+        <img src="images/animals/frog.jpg" alt="Rescued animal 2" />
+        <img src="images/animals/eagle.jpg" alt="Rescued animal 3" />
+        <img src="images/animals/fox.jpg" alt="Rescued animal 4" />
+        <img src="images/animals/sheep.jpg" alt="Rescued animal 5" />
+        <img src="images/animals/dog.jpg" alt="Rescued animal 6" />
+        <img src="images/animals/croc.jpg" alt="Rescued animal 7" />
+        <img src="images/animals/turtle.jpg" alt="Rescued animal 8" />
+      </div>
+      <div class="banner-content">
+        <h2 class="banner-headline">Rescue. Rehabilitate. Release.</h2>
+        <p class="banner-subtext">
+          Helping up to 100 injured animals every single day
+        </p>
+      </div>
+    </div>
+
+    <!--Footer----------------------------------------------------->
+    <footer>
+      <p>&copy; Copyright 2026. All Rights Reserved.</p>
+      <p>
+        <a href="mailto:contact@wildrescue.net"
+          >mailto:contact@wildrescue.net</a
+        >
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
